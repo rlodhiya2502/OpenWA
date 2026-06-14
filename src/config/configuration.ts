@@ -28,7 +28,7 @@ export default () => ({
 
   // Data Storage Database configuration (pluggable: SQLite, PostgreSQL, etc.)
   dataDatabase: {
-    type: process.env.DATABASE_TYPE || 'sqlite',
+    type: process.env.DATABASE_TYPE === 'postgres' ? 'postgres' : 'better-sqlite3',
     // SQLite path (used when type is sqlite)
     database: process.env.DATABASE_NAME || './data/openwa.sqlite',
     // PostgreSQL/MySQL connection (used when type is postgres/mysql)
